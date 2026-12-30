@@ -1,0 +1,32 @@
+{
+  "model": {
+    "parameters_billion": 8,
+    "weight_bytes": 2,
+    "layers": 32,
+    "kv_heads": 8,
+    "head_dimension": 128,
+    "kv_bytes": 2
+  },
+  "traffic": {
+    "concurrent_requests": 32,
+    "input_tokens": 4000,
+    "output_tokens": 500
+  },
+  "gpu": {
+    "memory_gb": 24,
+    "usable_fraction": 0.9
+  },
+  "api": {
+    "requests_per_month": 100000,
+    "input_tokens": 4000,
+    "output_tokens": 500,
+    "cache_read_share": 0.7,
+    "cache_write_share": 0.05,
+    "price_per_million": {
+      "input": 2.0,
+      "cache_write": 2.5,
+      "cache_read": 0.2,
+      "output": 10.0
+    }
+  }
+}
