@@ -40,6 +40,8 @@ The model fits on one 24 GB GPU, but the model plus its working memory does not.
 
 ![Workflow from an application request, through capacity planning, to a GPU, an NPU or a managed API](docs/architecture.svg)
 
+Open and edit in draw.io: [architecture](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fshankarajan%2Fai-capacity-planner%2Fmain%2Fdocs%2Farchitecture.drawio) · [workflow](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fshankarajan%2Fai-capacity-planner%2Fmain%2Fdocs%2Fworkflow.drawio)
+
 ## GPU, NPU or managed API
 
 | Choose | When | Watch out for |
@@ -59,18 +61,7 @@ KV cache  = 2 x layers x KV heads x head dimension x bytes
 GPUs      = (weights + KV cache) / usable memory per GPU, rounded up
 ```
 
-```mermaid
-flowchart LR
-    M[Model shape] --> W[Weights]
-    M --> K[KV cache]
-    T[Traffic] --> K
-    W --> F[Memory needed]
-    K --> F
-    G[GPU memory] --> F
-    F --> N[Minimum GPUs]
-    T --> C[Token cost]
-    P[Prices] --> C
-```
+![What the estimate uses, as a flowchart](docs/workflow.svg)
 
 **What it leaves out:** speed. Memory tells you whether a workload fits, not whether it is fast enough. Always follow up with a load test that measures time to first token and inter-token latency.
 
@@ -131,7 +122,7 @@ ai-capacity-planner/
 ├── ai_capacity/
 │   ├── estimate.py              the calculations
 │   └── __main__.py              the command line
-├── docs/architecture.svg
+├── docs/               diagrams, as images and editable draw.io files
 ├── examples/workload.json       start from this file
 ├── tests/test_estimate.py       checked against hand calculations
 └── LICENSE
@@ -160,4 +151,4 @@ Issues and pull requests are welcome, especially measured results that disagree 
 
 ## License and trademarks
 
-[MIT](LICENSE). This is an independent project, not affiliated with or endorsed by any vendor named here. Product names are trademarks of their owners.
+[MIT](LICENSE). This is an independent project, not affiliated with or endorsed by any vendor named here. Diagrams were made with draw.io. Product names and icons belong to their owners.
