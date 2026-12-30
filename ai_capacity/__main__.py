@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from .estimate import WorkloadError, monthly_cost, plan_gpu
+from .estimate import monthly_cost, plan_gpu
 
 
 def main(argv: list[str]) -> int:
